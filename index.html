@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEMORY — То, что остается</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* MEMORY — Dark Minimalist Style (kusakabe inspired) - INLINE */
+        
+        :root {
+          --black: #000000;
+          --dark: #0B0B0B;
+          --gray: #1A1A1A;
+          --mid-gray: #6E6E6E;
+          --white: #EAEAEA;
+          --red: #8A1F1F;
+          --red-glow: rgba(138, 31, 31, 0.5);
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          font-family: 'Inter', -apple-system, sans-serif;
+          background: #0B0B0B;
+          color: var(--white);
+          line-height: 1.6;
+          overflow-x: hidden;
+          position: relative;
+        }
+
+        /* Background Image with blur */
+        body::after {
+          content: '';
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-image: url('images/background.jpg.webp');
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          filter: blur(3px) brightness(0.3);
+          z-index: -1;
+          opacity: 0.8;
+        }
+
+        /* Smoke/Fog Background - EXACTLY like reference photo - HUGE center smoke */
+        body::before {
+          content: '';
+          position: fixed;
+          top: -50%;
+          left: -50%;
+          width: 200%;
+          height: 200%;
+          background: 
+            radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 10%, rgba(255, 255, 255, 0.4) 20%, transparent 40%),
+            radial-gradient(ellipse at 50% 35%, rgba(240, 240, 240, 0.7) 0%, rgba(240, 240, 240, 0.5) 15%, transparent 35%),
+            radial-gradient(ellipse at 50% 40%, rgba(220, 220, 220, 0.6) 0%, rgba(220, 220, 220, 0.3) 20%, transparent 45%);
+          animation: smokeMove 45s ease-in-out infinite;
+          pointer-events: none;
+          z-index: 0;
+          filter: blur(150px);
+        }
+
+        @keyframes smokeMove {
+          0%, 100% { transform: translate(0, 0) scale(1.2); }
+          25% { transform: translate(-5%, 8%) scale(1.25); }
+          50% { transform: translate(5%, -5%) scale(1.22); }
+          75% { transform: translate(-3%, 5%) scale(1.24); }
+        }
+
+        /* Hero Section */
+        .hero {
+          min-height: 100vh;
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          padding: 4rem 2rem 8rem;
+          z-index: 1;
+          background-image: url('images/кот.jpg');
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+        }
+        
+        .hero::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.4);
+          z-index: 0;
+        }
+
+        .grain {
+          display: none;
+        }
+
+        /* Logo Image */
+        .hero-logo {
+          position: absolute;
+          top: 2rem;
+          right: 2rem;
+          transform: none;
+          width: 180px;
+          height: 180px;
+          z-index: 10;
+        }
+
+        .logo-shape {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          animation: logoGlitch 5s ease-in-out infinite;
+          filter: brightness(0.5);
+          transition: transform 0.1s ease;
+        }
+        
+        .logo-shape:hover {
+          animation: logoShake 0.3s ease infinite;
+        }
+        
+        @keyframes logoShake {
+          0%, 100% { transform: translate(0, 0); }
+          25% { transform: translate(-3px, 2px); }
+          50% { transform: translate(3px, -2px); }
+          75% { transform: translate(-2px, -3px); }
+        }
+
+        @keyframes logoGlitch {
+          0%, 94%, 100% { 
+            transform: translate(0, 0);
+            opacity: 1;
+          }
+          95% { 
+            transform: translate(-4px, 3px);
+            opacity: 0.8;
+          }
+          97% { 
+            transform: translate(4px, -3px);
+            opacity: 0.9;
+          }
+        }
+
+        .hero-content {
+          position: relative;
+          z-index: 2;
+          text-align: center;
+          max-width: 100%;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .hero-title {
+          font-size: clamp(3.5rem, 12vw, 10rem);
+          font-weight: 900;
+          letter-spacing: 0.1em;
+          margin-bottom: 1rem;
+          text-transform: uppercase;
+          color: var(--white);
+          position: relative;
+          text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+          white-space: nowrap;
+        }
+
+        .hero-subtitle {
+          font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+          letter-spacing: 0.6em;
+          text-transform: uppercase;
+          opacity: 0.6;
+          margin-bottom: 3rem;
+          color: var(--white);
+          font-weight: 300;
+        }
+
+        .hero-text {
+          display: none;
+        }
+
+        .hero-link {
+          display: inline-block;
+          color: var(--white);
+          text-decoration: none;
+          font-size: 0.9rem;
+          letter-spacing: 0.3em;
+          text-transform: uppercase;
+          padding: 1.3rem 3.5rem;
+          border: 2px solid rgba(255, 255, 255, 0.3);
+          transition: all 0.4s ease;
+          background: transparent;
+          font-weight: 400;
+          margin-top: 2rem;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .hero-link::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 0;
+          height: 0;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+          transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .hero-link:hover::before {
+          width: 300px;
+          height: 300px;
+        }
+
+        .hero-link:hover {
+          border-color: var(--white);
+          background: rgba(255, 255, 255, 0.05);
+          box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+          transform: translateY(-2px);
+        }
+
+        .hero-footer {
+          position: absolute;
+          bottom: 3rem;
+          left: 0;
+          right: 0;
+          z-index: 2;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 1rem;
+          padding: 0 2rem;
+          flex-wrap: wrap;
+        }
+
+        .footer-btn {
+          background: #0D0D0D;
+          border: 2px solid #8A1F1F;
+          color: rgba(255, 255, 255, 0.6);
+          padding: 0.9rem 1.8rem;
+          font-size: 0.75rem;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          font-weight: 300;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .footer-btn::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 0;
+          background: rgba(255, 255, 255, 0.05);
+          transition: height 0.3s ease;
+        }
+
+        .footer-btn:hover::after {
+          height: 100%;
+        }
+
+        .footer-btn:hover {
+          border-color: rgba(255, 255, 255, 0.5);
+          color: var(--white);
+          background: rgba(255, 255, 255, 0.03);
+          transform: translateY(-2px);
+          box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Catalog Section */
+        .catalog {
+          min-height: 100vh;
+          background: #0B0B0B;
+          padding: 2rem;
+          position: relative;
+          z-index: 1;
+        }
+
+        /* Philosophical Text Section */
+        .philosophy-section {
+          max-width: 1400px;
+          margin: 0 auto 8rem;
+          padding: 6rem 2rem;
+          text-align: center;
+          position: relative;
+          z-index: 2;
+          background: #0D0D0D;
+          border: 1px solid rgba(138, 31, 31, 0.3);
+        }
+
+        .philosophy-text {
+          font-size: clamp(2rem, 5vw, 4rem);
+          font-weight: 700;
+          letter-spacing: 0.05em;
+          line-height: 1.3;
+          text-transform: uppercase;
+          color: var(--white);
+          margin-bottom: 3rem;
+          opacity: 0.9;
+        }
+
+        .philosophy-text span {
+          display: block;
+          margin-bottom: 0.5rem;
+        }
+
+        .philosophy-text .highlight {
+          color: var(--red);
+          text-shadow: 0 0 20px var(--red-glow);
+        }
+
+        .philosophy-divider {
+          width: 100px;
+          height: 2px;
+          background: var(--red);
+          margin: 0 auto;
+          box-shadow: 0 0 15px var(--red-glow);
+        }
+
+        /* Material Section - Dark minimalist blocks like reference */
+        .material-section {
+          max-width: 1400px;
+          margin: 0 auto 8rem;
+          padding: 6rem 2rem;
+          position: relative;
+          z-index: 2;
+          background: #0D0D0D;
+          border: 1px solid rgba(138, 31, 31, 0.3);
+        }
+
+        .material-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 2rem;
+        }
+
+        .material-card {
+          background: rgba(11, 11, 11, 0.8);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          padding: 3rem 2rem;
+          text-align: center;
+          transition: all 0.4s ease;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .material-card::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 0;
+          background: linear-gradient(180deg, rgba(138, 31, 31, 0.1) 0%, transparent 100%);
+          transition: height 0.4s ease;
+        }
+
+        .material-card:hover::before {
+          height: 100%;
+        }
+
+        .material-card:hover {
+          border-color: rgba(138, 31, 31, 0.5);
+          box-shadow: 0 0 30px rgba(138, 31, 31, 0.3);
+          transform: translateY(-5px);
+        }
+
+        .material-number {
+          font-size: 2.5rem;
+          font-weight: 900;
+          color: rgba(138, 31, 31, 0.8);
+          margin-bottom: 1.5rem;
+          text-shadow: 0 0 20px rgba(138, 31, 31, 0.4);
+          position: relative;
+          z-index: 1;
+        }
+
+        .material-title {
+          font-size: 1.1rem;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 1rem;
+          color: var(--white);
+          position: relative;
+          z-index: 1;
+        }
+
+        .material-desc {
+          font-size: 0.85rem;
+          color: rgba(234, 234, 234, 0.6);
+          line-height: 1.8;
+          letter-spacing: 0.02em;
+          position: relative;
+          z-index: 1;
+        }
+
+        .catalog-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 2rem 0;
+          border-bottom: 1px solid var(--gray);
+          margin-bottom: 3rem;
+          flex-wrap: wrap;
+          gap: 1.5rem;
+        }
+
+        .logo {
+          font-size: 1.5rem;
+          font-weight: 700;
+          letter-spacing: 0.2em;
+          text-decoration: none;
+          color: var(--white);
+          text-transform: uppercase;
+        }
+
+        .catalog-nav {
+          display: flex;
+          gap: 2rem;
+          flex-wrap: wrap;
+        }
+
+        .nav-btn {
+          background: none;
+          border: none;
+          color: var(--mid-gray);
+          font-size: 0.9rem;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          padding: 0.5rem 0;
+          position: relative;
+          font-weight: 400;
+        }
+
+        .nav-btn::after {
+          content: '';
+          position: absolute;
+          bottom: -5px;
+          left: 0;
+          width: 0;
+          height: 1px;
+          background: var(--red);
+          box-shadow: 0 0 10px var(--red-glow);
+          transition: width 0.3s ease;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+          color: var(--white);
+        }
+
+        .nav-btn.active::after {
+          width: 100%;
+        }
+
+        .cart-btn {
+          background: transparent;
+          border: 1px solid var(--gray);
+          color: var(--white);
+          padding: 0.7rem 1.2rem;
+          font-size: 0.8rem;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          gap: 0.7rem;
+          transition: all 0.3s ease;
+          letter-spacing: 0.05em;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .cart-btn::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(138, 31, 31, 0.2), transparent);
+          transition: left 0.5s ease;
+        }
+
+        .cart-btn:hover::before {
+          left: 100%;
+        }
+
+        .cart-btn:hover {
+          border-color: var(--red);
+          box-shadow: 0 0 15px var(--red-glow);
+          transform: translateY(-2px);
+        }
+
+        .cart-icon {
+          font-size: 1rem;
+        }
+
+        .cart-count {
+          font-weight: 600;
+        }
+
+        /* Telegram Banner */
+        .tg-banner {
+          text-align: center;
+          padding: 1.5rem;
+          background: var(--dark);
+          border: 1px solid var(--gray);
+          margin-bottom: 4rem;
+        }
+
+        .tg-banner p {
+          font-size: 0.85rem;
+          letter-spacing: 0.05em;
+          color: var(--mid-gray);
+        }
+
+        .tg-banner a {
+          color: var(--white);
+          text-decoration: none;
+          border-bottom: 1px solid var(--red);
+          transition: all 0.3s;
+        }
+
+        .tg-banner a:hover {
+          color: var(--red);
+        }
+
+        /* Products Grid */
+        .products-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+          gap: 3rem;
+          position: relative;
+          z-index: 2;
+        }
+
+        .product-card {
+          cursor: pointer;
+          transition: transform 0.3s ease;
+          position: relative;
+          background: rgba(0, 0, 0, 0.6);
+          padding: 0;
+          border: 2px solid rgba(138, 31, 31, 0.3);
+        }
+
+        .product-card:hover {
+          transform: translateY(-8px);
+          border-color: rgba(138, 31, 31, 1);
+          box-shadow: 0 0 25px rgba(138, 31, 31, 0.5);
+          animation: cardGlitch 0.4s ease;
+        }
+        
+        @keyframes cardGlitch {
+          0%, 100% { transform: translateY(-8px); }
+          25% { transform: translate(-2px, -6px); }
+          50% { transform: translate(2px, -10px); }
+          75% { transform: translate(-1px, -7px); }
+        }
+
+        .product-card:hover .product-image {
+          animation: glitchHover 0.3s ease;
+        }
+
+        @keyframes glitchHover {
+          0%, 100% { transform: translate(0); filter: none; }
+          20% { transform: translate(-3px, 2px); filter: hue-rotate(90deg); }
+          40% { transform: translate(3px, -2px); filter: hue-rotate(-90deg); }
+          60% { transform: translate(-2px, -3px); filter: hue-rotate(90deg); }
+          80% { transform: translate(2px, 3px); filter: hue-rotate(-90deg); }
+        }
+
+        .product-image {
+          width: 100%;
+          aspect-ratio: 3/4;
+          background: #000000;
+          margin-bottom: 1.5rem;
+          overflow: hidden;
+          position: relative;
+          border: none;
+        }
+
+        .product-image::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+          opacity: 1;
+          transition: opacity 0.3s;
+        }
+
+        .product-card:hover .product-image::after {
+          opacity: 0.7;
+        }
+
+        .product-image img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          filter: grayscale(100%) contrast(1.2) brightness(0.4);
+          transition: transform 0.4s ease, filter 0.2s ease;
+          will-change: transform;
+        }
+
+        .product-card:hover .product-image img {
+          transform: scale(1.08);
+          filter: grayscale(100%) contrast(1.3) brightness(0.5);
+        }
+
+        .product-favorite {
+          position: absolute;
+          top: 1rem;
+          right: 1rem;
+          background: rgba(0, 0, 0, 0.8);
+          border: 1px solid var(--gray);
+          color: var(--white);
+          width: 40px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.2rem;
+          cursor: pointer;
+          z-index: 10;
+          transition: all 0.3s ease;
+        }
+
+        .product-favorite:hover,
+        .product-favorite.active {
+          background: var(--red);
+          border-color: var(--red);
+          box-shadow: 0 0 20px var(--red-glow);
+        }
+
+        .product-info {
+          display: flex;
+          justify-content: space-between;
+          align-items: start;
+          gap: 1rem;
+        }
+
+        .product-name {
+          font-size: 0.95rem;
+          font-weight: 500;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          color: var(--white);
+        }
+
+        .product-price {
+          font-size: 0.95rem;
+          font-weight: 600;
+          white-space: nowrap;
+          color: var(--white);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+          position: fixed;
+          top: 0;
+          right: -550px;
+          width: 550px;
+          height: 100vh;
+          background: #0B0B0B;
+          border-left: 1px solid var(--gray);
+          z-index: 3000;
+          transition: transform 0.2s ease;
+          transform: translateX(0);
+          display: flex;
+          flex-direction: column;
+          will-change: transform;
+        }
+
+        .cart-sidebar.active {
+          transform: translateX(-550px);
+        }
+
+        .cart-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.95);
+          z-index: 2999;
+          opacity: 0;
+          visibility: hidden;
+          transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+        }
+
+        .cart-overlay.active {
+          opacity: 1;
+          visibility: visible;
+          transition: opacity 0.2s ease, visibility 0s linear 0s;
+        }
+
+        .cart-header {
+          padding: 2.5rem;
+          border-bottom: 1px solid var(--gray);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .cart-header h3 {
+          font-size: 1.5rem;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--white);
+        }
+
+        .cart-close {
+          background: none;
+          border: none;
+          color: var(--white);
+          font-size: 2.5rem;
+          cursor: pointer;
+          line-height: 1;
+          transition: all 0.3s ease;
+          opacity: 0.7;
+        }
+
+        .cart-close:hover {
+          opacity: 1;
+          transform: rotate(90deg);
+        }
+
+        .cart-items {
+          flex: 1;
+          overflow-y: auto;
+          padding: 2.5rem;
+        }
+
+        .cart-empty {
+          text-align: center;
+          color: var(--mid-gray);
+          padding: 5rem 0;
+          font-size: 0.9rem;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+        }
+
+        .cart-item {
+          display: flex;
+          gap: 1.5rem;
+          margin-bottom: 2.5rem;
+          padding-bottom: 2.5rem;
+          border-bottom: 1px solid var(--gray);
+          position: relative;
+        }
+
+        .cart-item-image {
+          width: 90px;
+          height: 120px;
+          object-fit: cover;
+          filter: grayscale(100%) brightness(0.6);
+          border: 1px solid var(--gray);
+        }
+
+        .cart-item-info {
+          flex: 1;
+        }
+
+        .cart-item-name {
+          font-size: 0.9rem;
+          font-weight: 500;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          margin-bottom: 0.5rem;
+          color: var(--white);
+        }
+
+        .cart-item-size {
+          font-size: 0.8rem;
+          color: var(--mid-gray);
+          margin-bottom: 0.75rem;
+        }
+
+        .cart-item-price {
+          font-size: 0.95rem;
+          font-weight: 600;
+          margin-bottom: 1rem;
+          color: var(--white);
+        }
+
+        .cart-item-qty {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+        }
+
+        .qty-btn {
+          background: transparent;
+          border: 1px solid var(--gray);
+          color: var(--white);
+          width: 32px;
+          height: 32px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          font-size: 1rem;
+          transition: all 0.3s ease;
+        }
+
+        .qty-btn:hover {
+          border-color: var(--red);
+          box-shadow: 0 0 10px var(--red-glow);
+        }
+
+        .cart-item-remove {
+          position: absolute;
+          top: 0;
+          right: 0;
+          background: none;
+          border: none;
+          color: var(--mid-gray);
+          font-size: 1.5rem;
+          cursor: pointer;
+          opacity: 0.5;
+          transition: opacity 0.3s;
+        }
+
+        .cart-item-remove:hover {
+          opacity: 1;
+          color: var(--red);
+        }
+
+        .cart-footer {
+          padding: 2.5rem;
+          border-top: 1px solid var(--gray);
+        }
+
+        .cart-total {
+          display: flex;
+          justify-content: space-between;
+          font-size: 1.2rem;
+          font-weight: 600;
+          margin-bottom: 2rem;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          color: var(--white);
+        }
+
+        .cart-checkout {
+          width: 100%;
+          background: var(--white);
+          color: var(--black);
+          border: none;
+          padding: 1.2rem;
+          font-size: 0.9rem;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .cart-checkout::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 0;
+          height: 0;
+          background: var(--red);
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+          transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .cart-checkout:hover::before {
+          width: 500px;
+          height: 500px;
+        }
+
+        .cart-checkout:hover {
+          color: var(--white);
+          box-shadow: 0 0 20px var(--red-glow);
+          transform: translateY(-2px);
+        }
+
+        .cart-checkout span {
+          position: relative;
+          z-index: 1;
+        }
+
+        /* Modals - базовые стили */
+        .product-modal, .checkout-modal, .info-modal {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 4000;
+          display: none;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem;
+        }
+
+        .product-modal.active, .checkout-modal.active, .info-modal.active {
+          display: flex;
+          animation: modalFadeIn 0.1s ease;
+        }
+        
+        @keyframes modalFadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
+        .modal-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.97);
+        }
+
+        .modal-content {
+          position: relative;
+          background: #0B0B0B;
+          max-width: 1200px;
+          width: 100%;
+          max-height: 90vh;
+          overflow-y: auto;
+          border: 1px solid var(--gray);
+          z-index: 1;
+          animation: modalSlideIn 0.15s ease;
+        }
+        
+        @keyframes modalSlideIn {
+          from { 
+            opacity: 0;
+            transform: translateY(-20px);
+          }
+          to { 
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .modal-close {
+          position: absolute;
+          top: 1.5rem;
+          right: 1.5rem;
+          background: transparent;
+          border: 1px solid var(--gray);
+          color: var(--white);
+          width: 50px;
+          height: 50px;
+          font-size: 2rem;
+          cursor: pointer;
+          z-index: 10;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+          border-color: var(--red);
+          box-shadow: 0 0 15px var(--red-glow);
+          transform: rotate(90deg);
+        }
+
+        /* Product Modal Specific */
+        .modal-body {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 3rem;
+          padding: 3rem;
+        }
+
+        .modal-gallery {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .gallery-main {
+          width: 100%;
+          aspect-ratio: 3/4;
+          background: var(--dark);
+          border: 1px solid var(--gray);
+          overflow: hidden;
+        }
+
+        .gallery-main img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          filter: grayscale(100%) brightness(0.6);
+        }
+
+        .gallery-thumbs {
+          display: flex;
+          gap: 0.75rem;
+        }
+
+        .gallery-thumb {
+          width: 80px;
+          height: 100px;
+          cursor: pointer;
+          border: 1px solid var(--gray);
+          overflow: hidden;
+          opacity: 0.5;
+          transition: all 0.3s;
+        }
+
+        .gallery-thumb.active {
+          opacity: 1;
+          border-color: var(--red);
+        }
+
+        .gallery-thumb img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          filter: grayscale(100%) brightness(0.6);
+        }
+
+        .modal-info {
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+
+        .modal-title {
+          font-size: 1.8rem;
+          font-weight: 600;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+        }
+
+        .modal-price {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--white);
+        }
+
+        .modal-desc {
+          color: var(--mid-gray);
+          line-height: 1.8;
+          font-size: 0.95rem;
+        }
+
+        .modal-sizes {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .modal-sizes label {
+          font-size: 0.9rem;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          color: var(--mid-gray);
+        }
+
+        .size-options {
+          display: flex;
+          gap: 0.75rem;
+          flex-wrap: wrap;
+        }
+
+        .size-btn {
+          background: transparent;
+          border: 1px solid var(--gray);
+          color: var(--white);
+          padding: 0.75rem 1.5rem;
+          font-size: 0.9rem;
+          cursor: pointer;
+          transition: all 0.3s;
+          letter-spacing: 0.05em;
+        }
+
+        .size-btn:hover,
+        .size-btn.active {
+          border-color: var(--red);
+          background: rgba(138, 31, 31, 0.1);
+          box-shadow: 0 0 15px var(--red-glow);
+        }
+
+        .size-error {
+          color: var(--red);
+          font-size: 0.85rem;
+          min-height: 1.2rem;
+        }
+
+        .modal-actions {
+          display: flex;
+          gap: 1rem;
+          margin-top: auto;
+        }
+
+        .modal-favorite {
+          background: transparent;
+          border: 1px solid var(--gray);
+          color: var(--white);
+          width: 60px;
+          height: 60px;
+          font-size: 1.5rem;
+          cursor: pointer;
+          transition: all 0.3s;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .modal-favorite:hover,
+        .modal-favorite.active {
+          border-color: var(--red);
+          background: rgba(138, 31, 31, 0.1);
+          box-shadow: 0 0 15px var(--red-glow);
+        }
+
+        .modal-add-cart {
+          flex: 1;
+          background: var(--white);
+          color: var(--black);
+          border: none;
+          padding: 1.2rem;
+          font-size: 0.9rem;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          cursor: pointer;
+          transition: all 0.3s;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .modal-add-cart::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 0;
+          height: 0;
+          background: var(--red);
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+          transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .modal-add-cart:hover::before {
+          width: 500px;
+          height: 500px;
+        }
+
+        .modal-add-cart:hover {
+          color: var(--white);
+          box-shadow: 0 0 20px var(--red-glow);
+          transform: translateY(-2px);
+        }
+
+        .modal-add-cart span {
+          position: relative;
+          z-index: 1;
+        }
+
+        /* Checkout Modal */
+        .checkout-body {
+          padding: 3rem;
+          max-width: 600px;
+          margin: 0 auto;
+        }
+
+        .checkout-body h2 {
+          font-size: 1.8rem;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 2rem;
+        }
+
+        .checkout-form {
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+
+        .form-group {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .form-group label {
+          font-size: 0.85rem;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          color: var(--mid-gray);
+        }
+
+        .form-group input,
+        .form-group textarea {
+          background: var(--dark);
+          border: 1px solid var(--gray);
+          color: var(--white);
+          padding: 1rem;
+          font-size: 0.95rem;
+          font-family: 'Inter', sans-serif;
+          transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+          outline: none;
+          border-color: var(--red);
+          box-shadow: 0 0 10px var(--red-glow);
+        }
+
+        .form-group textarea {
+          min-height: 100px;
+          resize: vertical;
+        }
+
+        .delivery-note {
+          font-size: 0.85rem;
+          color: var(--mid-gray);
+          font-style: italic;
+        }
+
+        .checkout-submit {
+          width: 100%;
+          background: var(--white);
+          color: var(--black);
+          border: none;
+          padding: 1.2rem;
+          font-size: 0.9rem;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          cursor: pointer;
+          transition: all 0.3s;
+          margin-top: 1rem;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .checkout-submit::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 0;
+          height: 0;
+          background: var(--red);
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+          transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .checkout-submit:hover::before {
+          width: 500px;
+          height: 500px;
+        }
+
+        .checkout-submit:hover {
+          color: var(--white);
+          box-shadow: 0 0 20px var(--red-glow);
+          transform: translateY(-2px);
+        }
+
+        .checkout-submit span {
+          position: relative;
+          z-index: 1;
+        }
+
+        /* Info Modal */
+        .info-body {
+          padding: 3rem;
+          max-width: 600px;
+          margin: 0 auto;
+        }
+
+        .info-body h2 {
+          font-size: 1.8rem;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 2rem;
+        }
+
+        .info-body p {
+          color: var(--mid-gray);
+          line-height: 1.8;
+          margin-bottom: 1rem;
+          font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+          .cart-sidebar {
+            width: 100%;
+            right: -100%;
+          }
+          
+          .products-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+          }
+          
+          .hero-footer {
+            flex-wrap: wrap;
+            gap: 0.75rem;
+          }
+          
+          .footer-btn {
+            padding: 0.7rem 1.2rem;
+            font-size: 0.7rem;
+          }
+          
+          .catalog-header {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+          
+          .catalog-nav {
+            width: 100%;
+            justify-content: flex-start;
+          }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-logo">
+            <img src="images/logo.png.jpg" alt="MEMORY" class="logo-shape">
+        </div>
+        <div class="grain"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">MEMORY</h1>
+            <p class="hero-subtitle">L A S T &nbsp; M E M O R Y</p>
+            <a href="#catalog" class="hero-link">SHOP NOW</a>
+        </div>
+        
+        <div class="hero-footer">
+            <button class="footer-btn" data-modal="about">О нас</button>
+            <button class="footer-btn" data-modal="contacts">Контакты</button>
+            <button class="footer-btn" data-modal="delivery">Доставка</button>
+            <button class="footer-btn" data-modal="terms">Оферта</button>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy-section">
+        <div class="philosophy-text">
+            <span>ЭТО ТО, ЧТО ОСТАЕТСЯ</span>
+            <span style="font-size: 0.4em; opacity: 0.5; margin-top: 2rem; display: block; letter-spacing: 0.3em;">КОГДА ВСЁ ОСТАЛЬНОЕ ИСЧЕЗАЕТ</span>
+        </div>
+        <div class="philosophy-divider"></div>
+    </section>
+
+    <!-- Material Section -->
+    <section class="material-section">
+        <div class="material-grid">
+            <div class="material-card">
+                <div class="material-number">01</div>
+                <h3 class="material-title">Премиальный хлопок</h3>
+                <p class="material-desc">100% органический хлопок высшего качества. Плотность 240 г/м². Мягкость, которая остается навсегда.</p>
+            </div>
+            <div class="material-card">
+                <div class="material-number">02</div>
+                <h3 class="material-title">Оверсайз крой</h3>
+                <p class="material-desc">Свободный силуэт для максимального комфорта. Каждая вещь создана для того, чтобы стать частью твоей памяти.</p>
+            </div>
+            <div class="material-card">
+                <div class="material-number">03</div>
+                <h3 class="material-title">Минимализм</h3>
+                <p class="material-desc">Никаких лишних деталей. Только суть. Дизайн, который не устареет. Вещи вне времени.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog" id="catalog">
+        <div class="grain"></div>
+        
+        <!-- Header -->
+        <header class="catalog-header">
+            <a href="#" class="logo">MEMORY</a>
+            <nav class="catalog-nav">
+                <button class="nav-btn active" data-filter="last-drop">Last Drop</button>
+                <button class="nav-btn" data-filter="clothing">Clothing</button>
+                <button class="nav-btn" data-filter="accessories">Accessories</button>
+            </nav>
+            <div style="display: flex; align-items: center; gap: 2rem;">
+                <button class="nav-btn" data-filter="favorites" style="color: var(--red);">♥ Избранное</button>
+                <button class="cart-btn">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Telegram Banner -->
+        <div class="tg-banner">
+            <p>Следи за новостями и дропами в нашем <a href="#" target="_blank">Telegram</a></p>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid"></div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="cart-close">×</button>
+        </div>
+        <div class="cart-items">
+            <div class="cart-empty">Корзина пуста</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Итого:</span>
+                <span class="cart-amount">0 ₽</span>
+            </div>
+            <button class="cart-checkout"><span>Оформить заказ</span></button>
+        </div>
+    </div>
+    <div class="cart-overlay"></div>
+
+    <!-- Product Modal -->
+    <div class="product-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="modal-body">
+                <div class="modal-gallery">
+                    <div class="gallery-main"></div>
+                    <div class="gallery-thumbs"></div>
+                </div>
+                <div class="modal-info">
+                    <h2 class="modal-title"></h2>
+                    <div class="modal-price"></div>
+                    <p class="modal-desc"></p>
+                    <div class="modal-sizes">
+                        <label>Размер:</label>
+                        <div class="size-options"></div>
+                        <div class="size-error"></div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="modal-favorite">♡</button>
+                        <button class="modal-add-cart"><span>Добавить в корзину</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="checkout-body">
+                <h2>Оформление заказа</h2>
+                <form class="checkout-form">
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Адрес доставки</label>
+                        <textarea name="address" required></textarea>
+                    </div>
+                    <div class="delivery-note">
+                        * Доставка оплачивается покупателем
+                    </div>
+                    <button type="submit" class="checkout-submit"><span>Оплатить</span></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Modals -->
+    <div class="info-modal" id="about-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="info-body">
+                <h2>О нас</h2>
+                <p style="line-height: 1.8; font-size: 1rem; color: var(--mid-gray);">
+                    MEMORY — это не просто одежда.<br>
+                    Это то, что остается.<br><br>
+                    Каждая вещь, это фрагмент<br>
+                    момента, чувства, той версии тебя,<br>
+                    которая когда-то существовала.<br><br>
+                    Некоторые воспоминания блекнут.<br>
+                    Некоторые остаются навсегда.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="info-modal" id="contacts-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="info-body">
+                <h2>Контакты</h2>
+                <p>Email: info@memory-brand.com</p>
+                <p>Telegram: @memory_brand</p>
+                <p>Instagram: @memory.brand</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-modal" id="delivery-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="info-body">
+                <h2>Условия доставки</h2>
+                <p>Доставка осуществляется по всей России.</p>
+                <p>Стоимость доставки оплачивается покупателем.</p>
+                <p>Срок доставки: 3-7 рабочих дней.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-modal" id="terms-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="info-body">
+                <h2>Оферта</h2>
+                <p>Публичная оферта на продажу товаров.</p>
+                <p>Возврат возможен в течение 14 дней.</p>
+                <p>Товар должен быть в оригинальной упаковке.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/app.js"></script>
+    <script>
+        // Встроенные товары для работы без сервера
+        window.PRODUCTS_DATA = [
+            {
+                "id": "prod-001",
+                "name": "Оверсайз футболка MEMORY",
+                "price": 3490,
+                "images": ["https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800", "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800"],
+                "sizes": ["XS", "S", "M", "L", "XL"],
+                "category": "last-drop",
+                "description": "Премиальный хлопок 100%, плотность 240 г/м². Оверсайз крой.",
+                "in_stock": true,
+                "featured": true
+            },
+            {
+                "id": "prod-002",
+                "name": "Худи LAST MEMORY",
+                "price": 5990,
+                "images": ["https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800", "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800"],
+                "sizes": ["S", "M", "L", "XL"],
+                "category": "last-drop",
+                "description": "Плотный хлопок с начесом. Минималистичный дизайн.",
+                "in_stock": true,
+                "featured": true
+            },
+            {
+                "id": "prod-003",
+                "name": "Лонгслив VOID",
+                "price": 3990,
+                "images": ["https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800", "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800"],
+                "sizes": ["XS", "S", "M", "L", "XL"],
+                "category": "clothing",
+                "description": "Базовый лонгслив из премиального хлопка.",
+                "in_stock": true,
+                "featured": false
+            },
+            {
+                "id": "prod-004",
+                "name": "Карго брюки SHADOW",
+                "price": 6490,
+                "images": ["https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800", "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800"],
+                "sizes": ["S", "M", "L", "XL"],
+                "category": "clothing",
+                "description": "Технологичная ткань, множество карманов.",
+                "in_stock": true,
+                "featured": false
+            },
+            {
+                "id": "prod-005",
+                "name": "Шапка MEMORY",
+                "price": 1990,
+                "images": ["https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800", "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800"],
+                "sizes": ["ONE SIZE"],
+                "category": "accessories",
+                "description": "Вязаная шапка с вышивкой.",
+                "in_stock": true,
+                "featured": false
+            },
+            {
+                "id": "prod-006",
+                "name": "Сумка VOID",
+                "price": 2990,
+                "images": ["https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800", "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800"],
+                "sizes": ["ONE SIZE"],
+                "category": "accessories",
+                "description": "Текстильная сумка с принтом.",
+                "in_stock": true,
+                "featured": false
+            }
+        ];
+    </script>
+</body>
+</html>
